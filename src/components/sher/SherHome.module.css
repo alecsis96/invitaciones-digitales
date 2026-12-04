@@ -483,6 +483,33 @@
   list-style: none;
 }
 
+.categories.categoryCarousel {
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: max(105px, calc((100% - 12px) / 3.2));
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+}
+
+
+.categorySingleLine {
+  white-space: nowrap;
+}
+
+.categoryCarousel li {
+  scroll-snap-align: start;
+}
+
+@media (min-width: 700px) {
+  .categories.categoryCarousel {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    overflow-x: visible;
+    scroll-snap-type: none;
+  }
+}
+
 .categories li,
 .categories li>a,
 .categories li>div {

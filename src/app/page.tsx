@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Manrope } from "next/font/google";
+import localFont from "next/font/local";
 import { SherBenefits } from "@/components/sher/SherBenefits";
 import { SherCategories } from "@/components/sher/SherCategories";
 import { SherHeader } from "@/components/sher/SherHeader";
@@ -18,17 +18,15 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-const sherSans = Manrope({
-  subsets: ["latin"],
+const sherSans = localFont({
+  src: [{ path: "../../public/fonts/manrope-400.ttf", weight: "400" }, { path: "../../public/fonts/manrope-500.ttf", weight: "500" }, { path: "../../public/fonts/manrope-600.ttf", weight: "600" }, { path: "../../public/fonts/manrope-700.ttf", weight: "700" }],
   variable: "--font-sher-sans",
-  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
-const sherEditorial = Cormorant_Garamond({
-  subsets: ["latin"],
+const sherEditorial = localFont({
+  src: [{ path: "../../public/fonts/cormorant-garamond-400.ttf", weight: "400" }, { path: "../../public/fonts/cormorant-garamond-500.ttf", weight: "500" }, { path: "../../public/fonts/cormorant-garamond-600.ttf", weight: "600" }, { path: "../../public/fonts/cormorant-garamond-700.ttf", weight: "700" }],
   variable: "--font-sher-editorial",
-  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
