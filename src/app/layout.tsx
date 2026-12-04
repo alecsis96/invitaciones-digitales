@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Montserrat, Pinyon_Script } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const editorial = Cormorant_Garamond({ subsets: ["latin"], variable: "--font-editorial", weight: ["400", "500", "600", "700"] });
-const sans = Montserrat({ subsets: ["latin"], variable: "--font-sans", weight: ["400", "500", "600"] });
-const script = Pinyon_Script({ subsets: ["latin"], variable: "--font-script", weight: "400" });
+const editorial = localFont({ src: [{ path: "../../public/fonts/cormorant-garamond-400.ttf", weight: "400" }, { path: "../../public/fonts/cormorant-garamond-500.ttf", weight: "500" }, { path: "../../public/fonts/cormorant-garamond-600.ttf", weight: "600" }, { path: "../../public/fonts/cormorant-garamond-700.ttf", weight: "700" }], variable: "--font-editorial" });
+const sans = localFont({ src: [{ path: "../../public/fonts/montserrat-400.ttf", weight: "400" }, { path: "../../public/fonts/montserrat-500.ttf", weight: "500" }, { path: "../../public/fonts/montserrat-600.ttf", weight: "600" }], variable: "--font-sans" });
+const script = localFont({ src: "../../public/fonts/pinyon-script-400.ttf", variable: "--font-script", weight: "400" });
 
 export const metadata: Metadata = {
   title: { default: "SHER | Invitaciones digitales", template: "%s" },

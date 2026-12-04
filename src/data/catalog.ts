@@ -1,3 +1,18 @@
+import { nocheDeLuzDemo } from "@/lib/sher/noche-de-luz";
+
+export const nocheDeLuzTemplate = {
+  id: "inst-nav-01",
+  slug: "noche-de-luz",
+  category: "institucionales",
+  name: "Noche de Luz",
+  description: "Una invitación navideña con un sobre interactivo, música instrumental, nieve, destellos dorados y un regalo al final del recorrido.",
+  cover: nocheDeLuzDemo.cover,
+  coverAlt: "Portada navideña de Noche de Luz con un sobre y ramas de pino",
+  coverUnoptimized: true,
+  route: "/plantillas/institucionales/noche-de-luz",
+  available: nocheDeLuzDemo.enabled,
+} as const;
+
 export const invitationCatalog = [
   {
     id: "xv-01",
@@ -54,6 +69,7 @@ export const invitationCatalog = [
     route: "/plantillas/boda/romance-editorial",
     available: true,
   },
+  nocheDeLuzTemplate,
 ] as const;
 
 export type CatalogCategory = {
@@ -62,6 +78,7 @@ export type CatalogCategory = {
   available: boolean;
   cover?: string;
   coverAlt?: string;
+  coverObjectPosition?: string;
   href?: string;
 };
 
@@ -89,4 +106,13 @@ export const catalogCategories = [
     cover: "/images/sher/categories/bodas.jpg",
     coverAlt: "Pareja de boda con ramo en una celebración al aire libre",
   },
+  ...(nocheDeLuzDemo.enabled ? [{
+    id: "institucionales",
+    label: "Institucionales",
+    available: true,
+    href: "#template-inst-nav-01",
+    cover: "/images/sher/categories/institucionales-ceremonia-de-reconocimiento.webp",
+    coverAlt: "Dos personas reciben un reconocimiento durante una ceremonia institucional",
+    coverObjectPosition: "center 35%",
+  }] as const : []),
 ] as const satisfies readonly CatalogCategory[];

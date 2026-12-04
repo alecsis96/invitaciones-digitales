@@ -5,14 +5,14 @@ import styles from "./SherHome.module.css";
 
 export function SherCategories() {
   return (
-    <ul className={styles.categories} aria-label="Categorías de invitaciones">
+    <ul className={catalogCategories.length > 3 ? `${styles.categories} ${styles.categoryCarousel}` : styles.categories} aria-label="Categorías de invitaciones">
       {catalogCategories.map((category: CatalogCategory) => {
         const content = (
           <>
-            {category.cover ? <Image className={styles.categoryImage} src={category.cover} alt={category.coverAlt ?? ""} fill sizes="(min-width: 700px) 31vw, calc((100vw - 56px) / 3)" /> : <span className={styles.categoryFallback} aria-hidden="true">SHER</span>}
+            {category.cover ? <Image className={styles.categoryImage} src={category.cover} alt={category.coverAlt ?? ""} style={"coverObjectPosition" in category ? { objectPosition: category.coverObjectPosition } : undefined} fill sizes="(min-width: 700px) 31vw, calc((100vw - 56px) / 3)" /> : <span className={styles.categoryFallback} aria-hidden="true">SHER</span>}
             <span className={styles.categoryShade} aria-hidden="true" />
             <div className={styles.categoryContent}>
-              <span>{category.label}</span>
+              <span className={category.id === "institucionales" ? styles.categorySingleLine : undefined}>{category.label}</span>
               <strong>{category.available ? "Disponible" : "Próximamente"}</strong>
             </div>
           </>
